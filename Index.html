@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StudentHub - Your personal study planner.">
+    <title>StudentHub - Your Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1 class="logo">StudentHub 🎓</h1>
+                <p>Your personal study planner</p>
+            </div>
+
+            <button type="button" id="themeToggle" class="theme-button">
+                🌙 Dark Mode
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- STUDENT PROFILE -->
+        <section class="section profile-section" id="profileSection">
+            <h2>My Student Profile 👨‍🎓</h2>
+
+            <p class="section-description">
+                Personalize your StudentHub experience.
+            </p>
+
+            <form id="profileForm">
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="studentSchool"
+                    placeholder="Enter your school or college"
+                    required
+                >
+
+                <select id="studentClass" required>
+                    <option value="">Select your class or year</option>
+                    <option value="Form 1">Form 1</option>
+                    <option value="Form 2">Form 2</option>
+                    <option value="Form 3">Form 3</option>
+                    <option value="Form 4">Form 4</option>
+                    <option value="Year 1">Year 1</option>
+                    <option value="Year 2">Year 2</option>
+                    <option value="Year 3">Year 3</option>
+                    <option value="Year 4">Year 4</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <button type="submit" class="primary-button">
+                    Save My Profile
+                </button>
+            </form>
+
+            <div id="profileDisplay"></div>
+        </section>
+
+        <!-- WELCOME -->
+        <section class="welcome section">
+            <h2 id="greetingText">Welcome to StudentHub!</h2>
+
+            <p id="currentDate">Your personal study dashboard.</p>
+
+            <p id="currentTime" class="clock"></p>
+
+            <p class="motivation">
+                Every small step brings you closer to success.
+                Keep going!
+            </p>
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-icon">📚</span>
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">✅</span>
+                <h3>Completed</h3>
+                <p id="completedTasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">⏳</span>
+                <h3>Pending</h3>
+                <p id="pendingTasks">0</p>
+            </div>
+        </section>
+
+        <!-- STUDY PROGRESS -->
+        <section class="section progress-section">
+            <h2>Study Progress</h2>
+
+            <div class="progress-info">
+                <span>Completed tasks</span>
+                <strong id="progressText">0%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </section>
+
+        <!-- TASK MANAGER -->
+        <section class="section task-section">
+            <h2>Add a Study Task ✍️</h2>
+
+            <p class="section-description">
+                Keep track of what you need to study.
+            </p>
+
+            <form id="taskForm">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task"
+                    required
+                >
+
+                <select id="taskCategory" required>
+                    <option value="">Choose a subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="English">English</option>
+                    <option value="Kiswahili">Kiswahili</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Computer Studies">Computer Studies</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="date" id="taskDate" required>
+
+                <button type="submit" class="primary-button">
+                    Add Task
+                </button>
+            </form>
+        </section>
+
+        <!-- MY TASKS -->
+        <section class="section task-section">
+            <h2>My Study Tasks 📖</h2>
+
+            <div class="filter-section">
+                <label for="taskFilter">Filter tasks:</label>
+
+                <select id="taskFilter">
+                    <option value="all">All Tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <p id="emptyMessage">
+                No tasks yet. Add your first study task!
+            </p>
+        </section>
+
+        <!-- TIMETABLE -->
+        <section class="section timetable-section" id="timetable">
+            <h2>My Study Timetable 📚</h2>
+
+            <p class="section-description">
+                Organize your lessons by subject, day and time.
+            </p>
+
+            <form id="scheduleForm">
+                <input
+                    type="text"
+                    id="scheduleSubject"
+                    placeholder="Enter subject"
+                    required
+                >
+
+                <select id="scheduleDay" required>
+                    <option value="">Choose a day</option>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+
+                <input type="time" id="scheduleTime" required>
+
+                <button type="submit" class="primary-button">
+                    Add to Timetable
+                </button>
+            </form>
+
+            <h3 class="subheading">My Lessons</h3>
+
+            <ul id="scheduleList"></ul>
+
+            <p id="scheduleEmpty">
+                No lessons added yet.
+            </p>
+        </section>
+
+        <!-- STUDY NOTES -->
+        <section class="section notes-section" id="studyNotes">
+            <h2>My Study Notes 📝</h2>
+
+            <p class="section-description">
+                Write down important things you learn.
+            </p>
+
+            <form id="notesForm">
+                <input
+                    type="text"
+                    id="noteTitle"
+                    placeholder="Enter note title"
+                    required
+                >
+
+                <textarea
+                    id="noteContent"
+                    placeholder="Write your study notes here..."
+                    rows="5"
+                    required
+                ></textarea>
+
+                <button type="submit" class="primary-button">
+                    Save Note
+                </button>
+            </form>
+
+            <h3 class="subheading">Saved Notes</h3>
+
+            <div id="notesList"></div>
+
+            <p id="notesEmpty">
+                No notes saved yet.
+            </p>
+        </section>
+
+        <!-- STUDY TIP -->
+        <section class="tips section">
+            <h2>Study Tip 💡</h2>
+
+            <p>
+                Break big assignments into smaller tasks.
+                Small steps lead to big achievements!
+            </p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with ❤️ for students.</p>
+        <p>StudentHub © 2026</p>
+    </footer>
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="Script.js"></script>
+    <script src="theme.js"></script>
+
+</body>
+</html>
